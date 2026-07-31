@@ -1,0 +1,106 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    min-height:100vh;
+    background:linear-gradient(135deg,#ff6b81,#ff9ff3,#feca57);
+    overflow:hidden;
+    font-family:'Poppins',sans-serif;
+}
+
+.container{
+    text-align:center;
+    z-index:2;
+}
+
+h1{
+    color:#fff;
+    font-size:2.3rem;
+    text-shadow:0 0 15px rgba(255,255,255,.7);
+    margin-bottom:20px;
+    animation:latido 2s infinite ease-in-out; /* Corregido: agregada la transición del latido */
+}
+
+p{
+    color:#fff;
+    font-size:1.2rem;
+    max-width:700px;
+    margin:auto;
+    line-height:1.8;
+    text-shadow:0 0 8px rgba(0,0,0,.2);
+}
+
+button{
+    margin-top:35px;
+    padding:15px 35px;
+    border:none;
+    border-radius:40px;
+    background:#ff2d55;
+    color:white;
+    font-size:1.1rem;
+    cursor:pointer;
+    transition:.3s;
+    box-shadow:0 0 20px rgba(255,45,85,.5);
+}
+
+button:hover{
+    transform:scale(1.1);
+    background:#ff4775;
+}
+
+.heart{
+    position:absolute;
+    color:#ff1744;
+    font-size:20px;
+    animation:flotar 8s linear infinite;
+    opacity:.8;
+    pointer-events: none;
+}
+
+@keyframes flotar{
+    0%{
+        transform:translateY(100vh) scale(.5);
+        opacity:0;
+    }
+    20%{
+        opacity:1;
+    }
+    100%{
+        transform:translateY(-120px) scale(1.3);
+        opacity:0;
+    }
+}
+
+/* Corregido: Ahora la animación de latido sí funciona */
+@keyframes latido{
+    0%,100%{
+        transform:scale(1);
+    }
+    50%{
+        transform:scale(1.08);
+    }
+}
+
+/* Adaptado para celulares */
+@media(max-width:768px){
+
+h1{
+    font-size:1.8rem;
+}
+
+p{
+    font-size:1rem;
+    padding:0 20px;
+}
+
+button{
+    width:85%;
+}
+
+}
